@@ -22,11 +22,16 @@ dependencies = [
 
 [tool.uv]
 package = false
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.7.22",
+]
 
 # CUDA 13 wheels on Linux and Windows. PyTorch publishes no CUDA build for macOS, so there
 # torch comes from PyPI (Apple silicon wheels, CPU and MPS); exports and parity run on the CPU.
 [tool.uv.sources]
 torch = { index = "pytorch-cu130", marker = "sys_platform != 'darwin'" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.7.22/356b0bf6-ab2d-45bf-8589-a63657c4b8cc/7311547c-be5f-420f-a6fa-1808bae1b649/certifi-2026.7.22-py3-none-any.whl" }
 
 [[tool.uv.index]]
 name = "pytorch-cu130"
